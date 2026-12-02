@@ -4,7 +4,7 @@ import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 import { whatsappLink } from "@/lib/site";
-import logo from "@/assets/logo-marca.png.asset.json";
+import logo from "@/assets/logo-marca.png";
 
 const NAV = [
   { to: "/", label: "Início" },
@@ -20,7 +20,7 @@ export function SiteHeader() {
     <header className="sticky top-0 z-40 border-b border-border/70 bg-card/95 backdrop-blur">
       <div className="mx-auto flex h-20 max-w-6xl items-center justify-between gap-4 px-5">
         <Link to="/" className="shrink-0" onClick={() => setOpen(false)}>
-          <img src={logo.url} alt="Central de Serviços" className="h-12 w-auto md:h-14" />
+          <img src={logo} alt="Central de Serviços" className="h-12 w-auto md:h-14" />
         </Link>
 
         <nav className="hidden items-center gap-1 md:flex">

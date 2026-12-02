@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, HeartHandshake, MapPin, Sparkles, Wrench } from "lucide-react";
 import { CtaBand } from "@/components/site/CtaBand";
 import { BUSINESS, CLIENTS, SEGMENTS_LABEL } from "@/lib/site";
-import logo from "@/assets/logo-central-servicos.png.asset.json";
+import logo from "@/assets/logo-central-servicos.png";
 
 export const Route = createFileRoute("/sobre")({
   head: () => ({
@@ -52,7 +52,7 @@ function SobrePage() {
           </p>
         </div>
         <div className="rounded-3xl border border-border bg-card p-6 shadow-card">
-          <img src={logo.url} alt="Logo da Central de Serviços com os telefones de contato" className="w-full" />
+          <img src={logo} alt="Logo da Central de Serviços com os telefones de contato" className="w-full" />
         </div>
       </section>
 

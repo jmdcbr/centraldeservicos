@@ -20,10 +20,10 @@ import {
   Zap,
   type LucideIcon,
 } from "lucide-react";
-import apvsLogo from "@/assets/parceiro-apvs.png.asset.json";
-import timClaroLogo from "@/assets/parceiro-tim-claro.jpg.asset.json";
-import hiperfrioLogo from "@/assets/parceiro-hiperfrio.png.asset.json";
-import frameDivisionLogo from "@/assets/parceiro-frame-division.png.asset.json";
+import apvsLogo from "@/assets/parceiro-apvs.png";
+import timClaroLogo from "@/assets/parceiro-tim-claro.jpg";
+import hiperfrioLogo from "@/assets/parceiro-hiperfrio.png";
+import frameDivisionLogo from "@/assets/parceiro-frame-division.png";
 
 export const BUSINESS = {
   name: "Central de Serviços",
@@ -112,15 +112,15 @@ export const PARTNERS = {
   hiperfrio: {
     name: "Hiperfrio",
     offer: "venda de ar-condicionado",
-    logo: hiperfrioLogo.url,
+    logo: hiperfrioLogo,
     site: {
       url: "https://www.hiperfrioeletroloja.com.br/",
       label: "Clique aqui, para entrar no nosso site de compras",
     },
   },
-  timVivoClaro: { name: "TIM, Vivo e Claro", offer: "linhas telefônicas", logo: timClaroLogo.url },
-  apvs: { name: "APVS", offer: "seguros", logo: apvsLogo.url },
-  frameDivision: { name: "Frame Division", offer: "criativos digitais e sites", logo: frameDivisionLogo.url },
+  timVivoClaro: { name: "TIM, Vivo e Claro", offer: "linhas telefônicas", logo: timClaroLogo },
+  apvs: { name: "APVS", offer: "seguros", logo: apvsLogo },
+  frameDivision: { name: "Frame Division", offer: "criativos digitais e sites", logo: frameDivisionLogo },
 } satisfies Record<string, Partner>;
 
 export type Service = {
