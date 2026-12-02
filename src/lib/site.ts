@@ -68,6 +68,19 @@ export const SEGMENTS: Segment[] = [
 /** Sentence-ready label for copy: "residências, empresas e condomínios". */
 export const SEGMENTS_LABEL = "residências, empresas e condomínios";
 
+export const JOBS: Pick<Segment, "title" | "icon">[] = [
+  { title: "Técnico em ar-condicionado", icon: Snowflake },
+  { title: "Técnico de refrigeração", icon: Wrench },
+  { title: "Pintor", icon: PaintRoller },
+  { title: "Serralheiro", icon: Hammer },
+  { title: "Vidraceiro", icon: AppWindow },
+  { title: "Auxiliar prático", icon: HardHat },
+];
+
+export function jobApplicationLink(title: string) {
+  return whatsappLink(`Olá! Tenho interesse na vaga de ${title}.`);
+}
+
 export type Client = {
   name: string;
   /** Tipo do cliente, para o rótulo do card: "Condomínio residencial", "Pousada"... */

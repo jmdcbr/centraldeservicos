@@ -60,6 +60,9 @@ export function SiteFooter() {
               {BUSINESS.region}
             </li>
           </ul>
+          <Link to="/seja-nosso-parceiro" className="mt-6 inline-block font-bold text-accent hover:underline">
+            Seja nosso parceiro
+          </Link>
         </div>
       </div>
       <div className="border-t border-primary-foreground/10 py-5 text-center text-xs text-primary-foreground/50">

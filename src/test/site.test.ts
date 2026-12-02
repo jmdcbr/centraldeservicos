@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { AC_OFFERS, BUSINESS, CLIENTS, PARTNERS, PRODUCTS, PROMO, SEGMENTS, SERVICES, whatsappLink } from "@/lib/site";
+import { AC_OFFERS, BUSINESS, CLIENTS, JOBS, PARTNERS, PRODUCTS, PROMO, SEGMENTS, SERVICES, jobApplicationLink, whatsappLink } from "@/lib/site";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -22,6 +22,21 @@ describe("WhatsApp contacts", () => {
 
   it("encodes the pre-filled message into the wa.me link", () => {
     expect(whatsappLink("Olá! Orçamento")).toBe("https://wa.me/5581982977770?text=Ol%C3%A1!%20Or%C3%A7amento");
+  });
+});
+
+describe("Recruitment", () => {
+  it("keeps the requested roles with air-conditioning technician first", () => {
+    expect(JOBS.map((job) => job.title)).toEqual([
+      "Técnico em ar-condicionado", "Técnico de refrigeração", "Pintor",
+      "Serralheiro", "Vidraceiro", "Auxiliar prático",
+    ]);
+  });
+
+  it.each(JOBS)("sends the selected role $title to the main business WhatsApp", ({ title }) => {
+    const link = new URL(jobApplicationLink(title));
+    expect(link.origin + link.pathname).toBe("https://wa.me/5581982977770");
+    expect(link.searchParams.get("text")).toBe(`Olá! Tenho interesse na vaga de ${title}.`);
   });
 });
 

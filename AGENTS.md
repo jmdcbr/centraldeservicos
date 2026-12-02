@@ -32,3 +32,4 @@ use the editor.
 ## Project rules
 - Business data (phones, region, services) lives only in `src/lib/site.ts`; pages read from it so contact info changes in one place.
 - Contact flows open WhatsApp via `whatsappLink()` (wa.me) — there is no backend, so forms compose a message instead of storing data.
+- Recruitment uses a shared job-selection dialog and the job catalog in `src/lib/site.ts`; this keeps home and recruitment-page contacts consistent.

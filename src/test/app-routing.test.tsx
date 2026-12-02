@@ -19,4 +19,9 @@ describe("App routing", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
     expect(router.matchRoutes("/black-friday").at(-1)?.routeId).toBe("/black-friday");
   });
+
+  it("has the recruitment page", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    expect(router.matchRoutes("/seja-nosso-parceiro").at(-1)?.routeId).toBe("/seja-nosso-parceiro");
+  });
 });

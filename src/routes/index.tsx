@@ -1,9 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, BadgeCheck, Clock, MapPin, ShieldCheck, Snowflake, ThumbsUp } from "lucide-react";
+import { ArrowRight, BadgeCheck, Briefcase, Clock, MapPin, ShieldCheck, Snowflake, ThumbsUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { WhatsAppIcon } from "@/components/site/WhatsAppIcon";
 import { CtaBand } from "@/components/site/CtaBand";
 import { PartnerBadge } from "@/components/site/PartnerBadge";
+import { VacancyDialog } from "@/components/site/VacancyDialog";
 import { BUSINESS, CLIENTS, PRODUCTS, SEGMENTS, SEGMENTS_LABEL, SERVICES, whatsappLink } from "@/lib/site";
 import hero from "@/assets/hero-tecnico.jpg";
 
@@ -279,6 +280,17 @@ function Index() {
             </span>
           </li>
         </ul>
+      </section>
+
+      <section className="bg-secondary py-14">
+        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-5 md:flex-row md:items-center">
+          <h2 className="text-display text-4xl text-primary md:text-5xl">Seja nosso parceiro</h2>
+          <VacancyDialog>
+            <Button variant="hero" size="xl">
+              <Briefcase /> Vaga de emprego
+            </Button>
+          </VacancyDialog>
+        </div>
       </section>
 
       <CtaBand />
