@@ -15,9 +15,9 @@ describe("App routing", () => {
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
 
-  it("has a Black Friday promo page", () => {
+  it("has a Christmas promo page", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
-    expect(router.matchRoutes("/black-friday").at(-1)?.routeId).toBe("/black-friday");
+    expect(router.matchRoutes("/natal").at(-1)?.routeId).toBe("/natal");
   });
 
   it("has the recruitment page", () => {

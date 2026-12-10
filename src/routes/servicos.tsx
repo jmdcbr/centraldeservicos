@@ -114,7 +114,7 @@ function ServicosPage() {
                 </ul>
                 {p.slug === "venda-ar-condicionado" ? (
                   <Button asChild variant="hero" className="mt-6 rounded-full">
-                    <Link to="/black-friday">
+                    <Link to="/natal">
                       Ver {PROMO.name} <ArrowRight />
                     </Link>
                   </Button>

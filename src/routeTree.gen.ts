@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as BlackFridayRouteImport } from './routes/black-friday'
 import { Route as ContatoRouteImport } from './routes/contato'
+import { Route as NatalRouteImport } from './routes/natal'
 import { Route as SejaNossoParceiroRouteImport } from './routes/seja-nosso-parceiro'
 import { Route as ServicosRouteImport } from './routes/servicos'
 import { Route as SobreRouteImport } from './routes/sobre'
@@ -29,6 +30,11 @@ const BlackFridayRoute = BlackFridayRouteImport.update({
 const ContatoRoute = ContatoRouteImport.update({
   id: '/contato',
   path: '/contato',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NatalRoute = NatalRouteImport.update({
+  id: '/natal',
+  path: '/natal',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SejaNossoParceiroRoute = SejaNossoParceiroRouteImport.update({
@@ -51,6 +57,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/black-friday': typeof BlackFridayRoute
   '/contato': typeof ContatoRoute
+  '/natal': typeof NatalRoute
   '/seja-nosso-parceiro': typeof SejaNossoParceiroRoute
   '/servicos': typeof ServicosRoute
   '/sobre': typeof SobreRoute
@@ -59,6 +66,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/black-friday': typeof BlackFridayRoute
   '/contato': typeof ContatoRoute
+  '/natal': typeof NatalRoute
   '/seja-nosso-parceiro': typeof SejaNossoParceiroRoute
   '/servicos': typeof ServicosRoute
   '/sobre': typeof SobreRoute
@@ -68,6 +76,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/black-friday': typeof BlackFridayRoute
   '/contato': typeof ContatoRoute
+  '/natal': typeof NatalRoute
   '/seja-nosso-parceiro': typeof SejaNossoParceiroRoute
   '/servicos': typeof ServicosRoute
   '/sobre': typeof SobreRoute
@@ -78,6 +87,7 @@ export interface FileRouteTypes {
     | '/'
     | '/black-friday'
     | '/contato'
+    | '/natal'
     | '/seja-nosso-parceiro'
     | '/servicos'
     | '/sobre'
@@ -86,6 +96,7 @@ export interface FileRouteTypes {
     | '/'
     | '/black-friday'
     | '/contato'
+    | '/natal'
     | '/seja-nosso-parceiro'
     | '/servicos'
     | '/sobre'
@@ -94,6 +105,7 @@ export interface FileRouteTypes {
     | '/'
     | '/black-friday'
     | '/contato'
+    | '/natal'
     | '/seja-nosso-parceiro'
     | '/servicos'
     | '/sobre'
@@ -103,6 +115,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   BlackFridayRoute: typeof BlackFridayRoute
   ContatoRoute: typeof ContatoRoute
+  NatalRoute: typeof NatalRoute
   SejaNossoParceiroRoute: typeof SejaNossoParceiroRoute
   ServicosRoute: typeof ServicosRoute
   SobreRoute: typeof SobreRoute
@@ -129,6 +142,13 @@ declare module '@tanstack/react-router' {
       path: '/contato'
       fullPath: '/contato'
       preLoaderRoute: typeof ContatoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/natal': {
+      id: '/natal'
+      path: '/natal'
+      fullPath: '/natal'
+      preLoaderRoute: typeof NatalRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/seja-nosso-parceiro': {
@@ -159,6 +179,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   BlackFridayRoute: BlackFridayRoute,
   ContatoRoute: ContatoRoute,
+  NatalRoute: NatalRoute,
   SejaNossoParceiroRoute: SejaNossoParceiroRoute,
   ServicosRoute: ServicosRoute,
   SobreRoute: SobreRoute,

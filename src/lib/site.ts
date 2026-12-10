@@ -184,9 +184,9 @@ export const SERVICES: Service[] = [
   },
 ];
 
-/** Black Friday: venda de aparelhos de ar-condicionado, sem data de encerramento definida. */
+/** Promoções de Natal: venda de aparelhos de ar-condicionado, sem data de encerramento definida. */
 export const PROMO = {
-  name: "Black Friday",
+  name: "Natal",
 } as const;
 
 export type AcOffer = {
@@ -289,7 +289,7 @@ export const PRODUCTS: Service[] = [
   {
     slug: "venda-ar-condicionado",
     title: "Venda de ar-condicionado",
-    short: "Aparelhos novos com instalação feita pela nossa equipe. Confira a Black Friday!",
+    short: "Aparelhos novos com instalação feita pela nossa equipe. Confira as promoções de Natal!",
     icon: ShoppingBag,
     items: ["Split Inverter de 9.000 a 24.000 BTUs", "Para casas, empresas e condomínios", "Instalação com a nossa equipe", "Ajuda para escolher o modelo"],
     partner: PARTNERS.hiperfrio,

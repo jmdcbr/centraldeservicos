@@ -99,10 +99,10 @@ function Index() {
         </div>
       </section>
 
-      {/* Black Friday */}
+      {/* Natal */}
       <section className="px-5 pt-12">
         <Link
-          to="/black-friday"
+          to="/natal"
           className="group relative mx-auto flex max-w-6xl flex-col items-start justify-between gap-5 overflow-hidden rounded-3xl bg-navy-deep px-8 py-8 text-primary-foreground shadow-card md:flex-row md:items-center md:px-12"
         >
           <div className="absolute -right-10 -top-16 size-56 rounded-full border-[28px] border-accent/30" />
@@ -112,7 +112,7 @@ function Index() {
             </div>
             <div>
               <p className="text-display text-3xl md:text-4xl">
-                Black <span className="text-accent">Friday</span> de ar-condicionado
+                Promoções de <span className="text-accent">Natal</span> de ar-condicionado
               </p>
               <p className="mt-1 text-primary-foreground/80">
                 Aparelhos Elgin, Philco e Midea com preços à vista e no cartão
@@ -170,7 +170,7 @@ function Index() {
               {p.partner && <PartnerBadge partner={p.partner} />}
               <Link
                 {...(p.slug === "venda-ar-condicionado"
-                  ? { to: "/black-friday" as const }
+                  ? { to: "/natal" as const }
                   : { to: "/servicos" as const, hash: p.slug })}
                 className="mt-5 flex flex-1 flex-col"
               >

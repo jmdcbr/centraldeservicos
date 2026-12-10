@@ -167,14 +167,14 @@ describe("Products sold", () => {
     expect(offenders).toEqual([]);
   });
 
-  it("sells air conditioners with eight Black Friday offers", () => {
+  it("sells air conditioners with eight Christmas offers", () => {
     expect(PRODUCTS.some((p) => p.slug === "venda-ar-condicionado")).toBe(true);
-    expect(PROMO.name).toBe("Black Friday");
+    expect(PROMO.name).toBe("Natal");
     expect(AC_OFFERS).toHaveLength(8);
   });
 });
 
-describe("Black Friday offer prices", () => {
+describe("Christmas offer prices", () => {
   it.each([
     {
       brand: "Elgin",
@@ -261,7 +261,7 @@ describe("Black Friday offer prices", () => {
   });
 
   it("does not invent an end date for the promotion", () => {
-    expect(PROMO).toEqual({ name: "Black Friday" });
+    expect(PROMO).toEqual({ name: "Natal" });
     const offenders = siteSourceFiles().filter((file) => readFileSync(file, "utf8").includes("30 de novembro"));
     expect(offenders).toEqual([]);
   });
