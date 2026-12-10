@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, BadgeCheck, Briefcase, Clock, MapPin, ShieldCheck, Snowflake, ThumbsUp } from "lucide-react";
+import { ArrowRight, BadgeCheck, Briefcase, Clock, MapPin, ShieldCheck, Snowflake, Gift, TreePine, ThumbsUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { WhatsAppIcon } from "@/components/site/WhatsAppIcon";
 import { CtaBand } from "@/components/site/CtaBand";
@@ -103,24 +103,49 @@ function Index() {
       <section className="px-5 pt-12">
         <Link
           to="/natal"
-          className="group relative mx-auto flex max-w-6xl flex-col items-start justify-between gap-5 overflow-hidden rounded-3xl bg-navy-deep px-8 py-8 text-primary-foreground shadow-card md:flex-row md:items-center md:px-12"
+          className="group relative mx-auto flex max-w-6xl flex-col items-start justify-between gap-5 overflow-hidden rounded-3xl bg-xmas-green px-8 pb-8 pt-10 text-primary-foreground shadow-card md:flex-row md:items-center md:px-12"
         >
-          <div className="absolute -right-10 -top-16 size-56 rounded-full border-[28px] border-accent/30" />
+          {/* Luzinhas de Natal */}
+          <div aria-hidden className="absolute inset-x-0 top-0 flex justify-around px-4">
+            {Array.from({ length: 14 }, (_, i) => (
+              <span
+                key={i}
+                className={`mt-2 size-2.5 rounded-full animate-twinkle ${["bg-xmas-red", "bg-xmas-gold", "bg-primary-foreground"][i % 3]}`}
+                style={{ animationDelay: `${(i % 5) * 0.3}s` }}
+              />
+            ))}
+          </div>
+          {/* Neve caindo */}
+          <div aria-hidden className="pointer-events-none absolute inset-0">
+            {Array.from({ length: 18 }, (_, i) => (
+              <Snowflake
+                key={i}
+                className="absolute top-0 animate-snow text-primary-foreground/70"
+                style={{
+                  left: `${(i * 37) % 100}%`,
+                  width: `${10 + (i % 4) * 4}px`,
+                  height: `${10 + (i % 4) * 4}px`,
+                  animationDuration: `${5 + (i % 5)}s`,
+                  animationDelay: `${(i % 7) * 0.8}s`,
+                }}
+              />
+            ))}
+          </div>
           <div className="relative flex items-center gap-5">
-            <div className="grid size-16 shrink-0 place-items-center rounded-2xl bg-accent text-accent-foreground">
-              <Snowflake className="size-8" />
+            <div className="grid size-16 shrink-0 place-items-center rounded-2xl bg-xmas-red text-primary-foreground shadow-card">
+              <Gift className="size-8" />
             </div>
             <div>
               <p className="text-display text-3xl md:text-4xl">
-                Promoções de <span className="text-accent">Natal</span> de ar-condicionado
+                Promoções de <span className="text-xmas-gold">Natal</span> de ar-condicionado
               </p>
-              <p className="mt-1 text-primary-foreground/80">
+              <p className="mt-1 text-primary-foreground/85">
                 Aparelhos Elgin, Philco e Midea com preços à vista e no cartão
               </p>
             </div>
           </div>
-          <span className="relative inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 font-extrabold text-accent-foreground transition-all group-hover:gap-3">
-            Ver ofertas <ArrowRight className="size-4" />
+          <span className="relative inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-xmas-red px-6 py-3 font-extrabold text-primary-foreground transition-all group-hover:gap-3">
+            <TreePine className="size-4" /> Ver ofertas <ArrowRight className="size-4" />
           </span>
         </Link>
       </section>
