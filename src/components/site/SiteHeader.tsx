@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { Menu, X } from "lucide-react";
+import { Gift, Menu, Snowflake, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 import { whatsappLink } from "@/lib/site";
@@ -30,13 +30,15 @@ export function SiteHeader() {
               to={n.to}
               className={
                 n.to === "/natal"
-                  ? "rounded-full bg-accent px-4 py-2 text-sm font-extrabold text-accent-foreground transition-opacity hover:opacity-90"
+                  ? "relative inline-flex items-center gap-1.5 rounded-full bg-xmas-red px-4 py-2 text-sm font-extrabold text-primary-foreground border-2 border-xmas-gold shadow-card transition-transform hover:-translate-y-0.5"
                   : "rounded-full px-4 py-2 text-sm font-semibold text-muted-foreground transition-colors hover:text-primary"
               }
               activeProps={n.to === "/natal" ? {} : { className: "text-primary bg-secondary" }}
               activeOptions={{ exact: true }}
             >
+              {n.to === "/natal" && <Gift className="size-4 text-xmas-gold" />}
               {n.label}
+              {n.to === "/natal" && <Snowflake className="size-3.5 animate-twinkle text-xmas-gold" />}
             </Link>
           ))}
         </nav>
@@ -68,13 +70,15 @@ export function SiteHeader() {
               onClick={() => setOpen(false)}
               className={
                 n.to === "/natal"
-                  ? "block border-b border-border/60 py-3 font-extrabold text-accent"
+                  ? "flex items-center gap-2 border-b border-border/60 py-3 font-extrabold text-xmas-red"
                   : "block border-b border-border/60 py-3 font-semibold text-foreground"
               }
               activeProps={{ className: "text-highlight" }}
               activeOptions={{ exact: true }}
             >
+              {n.to === "/natal" && <Gift className="size-4 text-xmas-gold" />}
               {n.label}
+              {n.to === "/natal" && <Snowflake className="size-3.5 animate-twinkle text-xmas-gold" />}
             </Link>
           ))}
         </nav>
