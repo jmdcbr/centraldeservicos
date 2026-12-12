@@ -5,7 +5,8 @@ import { WhatsAppIcon } from "@/components/site/WhatsAppIcon";
 import { CtaBand } from "@/components/site/CtaBand";
 import { PartnerBadge } from "@/components/site/PartnerBadge";
 import { VacancyDialog } from "@/components/site/VacancyDialog";
-import { BUSINESS, CLIENTS, PRODUCTS, SEGMENTS, SEGMENTS_LABEL, SERVICES, whatsappLink } from "@/lib/site";
+import { BUSINESS, CLIENTS, PARTNERS, PRODUCTS, SEGMENTS, SEGMENTS_LABEL, SERVICES, whatsappLink } from "@/lib/site";
+import { cn } from "@/lib/utils";
 import hero from "@/assets/hero-tecnico.jpg";
 
 export const Route = createFileRoute("/")({
@@ -35,6 +36,42 @@ const STEPS = [
   { n: "03", title: "Serviço resolvido", text: "Agendamos e o profissional vai até você." },
 ];
 
+/** Destaque do seguro automotivo APVS: logo, oferta e cotação pelo WhatsApp. */
+function ApvsHighlight({ className }: { className?: string }) {
+  return (
+    <div
+      className={cn(
+        "flex flex-col items-start gap-4 rounded-2xl border border-primary-foreground/25 bg-primary-foreground/10 p-4 sm:flex-row sm:items-center",
+        className,
+      )}
+    >
+      <img
+        src={PARTNERS.apvs.logo}
+        alt={`Logo ${PARTNERS.apvs.name}`}
+        className="h-16 w-44 shrink-0 rounded-xl bg-card p-2 object-contain"
+      />
+      <div className="min-w-0 flex-1">
+        <p className="text-xs font-semibold uppercase tracking-widest text-primary-foreground/70">
+          Também oferecemos
+        </p>
+        <p className="text-lg font-extrabold text-primary-foreground">
+          Seguro automotivo {PARTNERS.apvs.name}
+        </p>
+      </div>
+      <Button asChild variant="whatsapp" className="shrink-0">
+        <a
+          href={whatsappLink("Olá! Quero uma cotação de seguro automotivo APVS.")}
+          target="_blank"
+          rel="noreferrer"
+        >
+          <WhatsAppIcon className="size-4" />
+          Pedir cotação
+        </a>
+      </Button>
+    </div>
+  );
+}
+
 const WHY = [
   { icon: Clock, title: "Atendimento rápido", text: "Resposta ágil e agendamento no melhor horário para você." },
   { icon: ShieldCheck, title: "Serviço garantido", text: "Trabalho bem feito, com garantia e materiais de qualidade." },
@@ -48,12 +85,13 @@ function Index() {
       {/* Hero */}
       <section className="relative overflow-hidden bg-hero text-primary-foreground">
         <div className="absolute -left-40 top-10 size-[34rem] rounded-full border-[40px] border-highlight/20" />
-        <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 md:grid-cols-[1.1fr_1fr] md:py-24">
+        <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 py-14 md:grid-cols-[1.1fr_1fr] md:py-16">
           <div className="animate-rise">
             <span className="inline-flex items-center gap-2 rounded-full bg-primary-foreground/10 px-4 py-1.5 text-sm font-semibold">
               <MapPin className="size-4 text-accent" />
               {BUSINESS.region}
             </span>
+            <ApvsHighlight className="mt-4 sm:hidden" />
             <h1 className="text-display mt-6 text-5xl md:text-7xl">
               Sua casa ou empresa <span className="text-highlight">em boas mãos</span>
             </h1>
@@ -85,6 +123,9 @@ function Index() {
                 </Link>
               </Button>
             </div>
+
+            {/* Destaque: seguro automotivo APVS, para aparecer já na abertura */}
+            <ApvsHighlight className="mt-6 hidden sm:flex" />
           </div>
           <div className="relative animate-rise [animation-delay:150ms]">
             <div className="absolute -inset-3 rotate-2 rounded-[2rem] bg-accent" />

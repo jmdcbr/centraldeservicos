@@ -150,6 +150,14 @@ describe("Products sold", () => {
     expect(PRODUCTS.find((p) => p.slug === "seguro-automotivo-apvs")?.title).toBe("Seguro automotivo APVS");
   });
 
+  it("highlights the APVS logo in the home hero, before the service list", () => {
+    const home = readFileSync("src/routes/index.tsx", "utf8");
+    expect(home).toContain("PARTNERS.apvs.logo");
+    expect(home).toContain("Seguro automotivo");
+    expect(home).toContain('whatsappLink("Olá! Quero uma cotação de seguro automotivo APVS.")');
+    expect(home.indexOf("PARTNERS.apvs.logo")).toBeLessThan(home.indexOf("Nossos serviços"));
+  });
+
   it("links the Hiperfrio badge to the Hiperfrio online store", () => {
     expect(PARTNERS.hiperfrio.site).toEqual({
       url: "https://www.hiperfrioeletroloja.com.br/",
