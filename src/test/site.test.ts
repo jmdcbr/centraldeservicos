@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { AC_OFFERS, BUSINESS, CLIENTS, JOBS, PARTNERS, PRODUCTS, PROMO, SEGMENTS, SERVICES, jobApplicationLink, whatsappLink } from "@/lib/site";
+import { AC_9K_MODELS, AC_OFFERS, BUSINESS, CLIENTS, JOBS, PARTNERS, PRODUCTS, PROMO, SEGMENTS, SERVICES, jobApplicationLink, whatsappLink } from "@/lib/site";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -179,6 +179,14 @@ describe("Products sold", () => {
     expect(PRODUCTS.some((p) => p.slug === "venda-ar-condicionado")).toBe(true);
     expect(PROMO.name).toBe("Natal");
     expect(AC_OFFERS).toHaveLength(8);
+  });
+
+  it("lists the 9.000 BTU brands without a fixed price", () => {
+    expect(AC_9K_MODELS.map((model) => model.brand)).toEqual(["LG", "Elgin", "Philco", "TCL", "Samsung", "Midea"]);
+    const natal = readFileSync("src/routes/natal.tsx", "utf8");
+    expect(natal).toContain("AC_9K_MODELS");
+    expect(natal).toContain("Peça o preço pelo WhatsApp");
+    expect(natal).toContain("Também temos 9.000 BTUs");
   });
 });
 

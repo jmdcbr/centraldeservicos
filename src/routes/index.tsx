@@ -41,30 +41,30 @@ function ApvsHighlight({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "flex flex-col items-start gap-4 rounded-2xl border border-primary-foreground/25 bg-primary-foreground/10 p-4 sm:flex-row sm:items-center",
+        "flex flex-col items-start gap-5 rounded-3xl border-2 border-accent/55 bg-primary-foreground/12 p-5 shadow-card sm:flex-row sm:items-center sm:gap-7 sm:p-6",
         className,
       )}
     >
       <img
         src={PARTNERS.apvs.logo}
         alt={`Logo ${PARTNERS.apvs.name}`}
-        className="h-16 w-44 shrink-0 rounded-xl bg-card p-2 object-contain"
+        className="size-28 shrink-0 rounded-2xl bg-card p-3 object-contain sm:size-40"
       />
       <div className="min-w-0 flex-1">
-        <p className="text-xs font-semibold uppercase tracking-widest text-primary-foreground/70">
+        <p className="text-xs font-semibold uppercase tracking-widest text-accent">
           Também oferecemos
         </p>
-        <p className="text-lg font-extrabold text-primary-foreground">
+        <p className="mt-1 text-2xl font-extrabold leading-tight text-primary-foreground sm:text-3xl">
           Seguro automotivo {PARTNERS.apvs.name}
         </p>
       </div>
-      <Button asChild variant="whatsapp" className="shrink-0">
+      <Button asChild variant="whatsapp" size="xl" className="shrink-0">
         <a
           href={whatsappLink("Olá! Quero uma cotação de seguro automotivo APVS.")}
           target="_blank"
           rel="noreferrer"
         >
-          <WhatsAppIcon className="size-4" />
+          <WhatsAppIcon className="size-5" />
           Pedir cotação
         </a>
       </Button>

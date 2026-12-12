@@ -284,6 +284,19 @@ export const AC_OFFERS: AcOffer[] = [
   },
 ];
 
+/**
+ * Aparelhos de 9.000 BTUs que a Central vende. O preço não é fixo: sai pelo
+ * WhatsApp, modelo por modelo, então eles entram na página de ofertas sem valor.
+ */
+export const AC_9K_MODELS: { brand: string }[] = [
+  { brand: "LG" },
+  { brand: "Elgin" },
+  { brand: "Philco" },
+  { brand: "TCL" },
+  { brand: "Samsung" },
+  { brand: "Midea" },
+];
+
 /** Produtos que a Central vende além dos serviços de manutenção. */
 export const PRODUCTS: Service[] = [
   {

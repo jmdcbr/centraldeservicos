@@ -3,7 +3,7 @@ import { Banknote, CreditCard, Snowflake, Wrench } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { WhatsAppIcon } from "@/components/site/WhatsAppIcon";
 import { PartnerBadge } from "@/components/site/PartnerBadge";
-import { AC_OFFERS, BUSINESS, PARTNERS, PROMO, whatsappLink } from "@/lib/site";
+import { AC_9K_MODELS, AC_OFFERS, BUSINESS, PARTNERS, PROMO, whatsappLink } from "@/lib/site";
 
 export const Route = createFileRoute("/natal")({
   head: () => ({
@@ -44,7 +44,7 @@ function NatalPage() {
           </p>
           <div className="mt-8 flex flex-wrap gap-3 text-sm font-semibold text-primary-foreground/85">
             <span className="inline-flex items-center gap-2 rounded-full border border-primary-foreground/25 px-4 py-1.5">
-              <Snowflake className="size-4 text-accent" /> Elgin, Philco e Midea
+              <Snowflake className="size-4 text-accent" /> Elgin, Philco, Midea, LG, TCL e Samsung
             </span>
             <span className="inline-flex items-center gap-2 rounded-full border border-primary-foreground/25 px-4 py-1.5">
               <Wrench className="size-4 text-accent" /> Instalação com a nossa equipe
@@ -107,6 +107,43 @@ function NatalPage() {
                 >
                   <WhatsAppIcon className="size-4" />
                   Quero esse
+                </a>
+              </Button>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-5 pb-16">
+        <div className="roof-mark">
+          <h2 className="text-display text-4xl text-primary md:text-5xl">Também temos 9.000 BTUs</h2>
+          <p className="mt-3 max-w-xl text-muted-foreground">
+            Aparelhos de 9.000 BTUs das marcas abaixo. O preço varia com o modelo e com a instalação:
+            chame no WhatsApp e a gente passa o valor na hora.
+          </p>
+        </div>
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {AC_9K_MODELS.map((model) => (
+            <article
+              key={model.brand}
+              className="flex flex-col items-start gap-4 rounded-3xl border border-border bg-card p-6 shadow-card transition-all hover:-translate-y-1 hover:border-accent"
+            >
+              <div className="grid size-14 place-items-center rounded-xl bg-secondary text-highlight">
+                <Snowflake className="size-7" />
+              </div>
+              <div>
+                <p className="text-xs font-extrabold uppercase tracking-widest text-highlight">{model.brand}</p>
+                <h3 className="mt-1 text-lg font-extrabold text-primary">Split 9.000 BTUs</h3>
+                <p className="mt-1 text-sm text-muted-foreground">Peça o preço pelo WhatsApp</p>
+              </div>
+              <Button asChild variant="whatsapp" className="mt-auto rounded-full">
+                <a
+                  href={whatsappLink(`Olá! Quero o preço do ar-condicionado de 9.000 BTUs ${model.brand}.`)}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <WhatsAppIcon className="size-4" />
+                  Peça o preço
                 </a>
               </Button>
             </article>
