@@ -25,7 +25,7 @@ import apvsLogo from "@/assets/parceiro-apvs.png";
 import timClaroLogo from "@/assets/parceiro-tim-claro.jpg";
 import hiperfrioLogo from "@/assets/parceiro-hiperfrio.png";
 import frameDivisionLogo from "@/assets/parceiro-frame-division.png";
-import apvsArteMarcas from "@/assets/apvs-marcas-atendidas.jpg";
+import apvsArteMarcas from "@/assets/apvs-carro-eletrico-sem-numero.jpg.asset.json";
 import apvsPremioReclameAqui from "@/assets/apvs-premio-reclame-aqui.jpg";
 
 export const BUSINESS = {
@@ -129,7 +129,7 @@ export const PARTNERS = {
 /** Artes de divulgação da APVS, mostradas ao lado do destaque na página inicial. */
 export const APVS_ARTS = [
   {
-    src: apvsArteMarcas,
+    src: apvsArteMarcas.url,
     alt: "APVS protege carros de várias marcas: BYD, Geely, GAC, GWM, Renault, Leapmotor, GM, Omoda, Jaecoo, Fiat, JAC Motors e Chery",
   },
   {
