@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { AC_9K_MODELS, AC_OFFERS, BUSINESS, CLIENTS, JOBS, PARTNERS, PRODUCTS, PROMO, SEGMENTS, SERVICES, jobApplicationLink, whatsappLink } from "@/lib/site";
+import { AC_9K_MODELS, AC_OFFERS, APVS_ARTS, BUSINESS, CLIENTS, JOBS, PARTNERS, PRODUCTS, PROMO, SEGMENTS, SERVICES, jobApplicationLink, whatsappLink } from "@/lib/site";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -148,6 +148,21 @@ describe("Products sold", () => {
 
   it("sells APVS car insurance", () => {
     expect(PRODUCTS.find((p) => p.slug === "seguro-automotivo-apvs")?.title).toBe("Seguro automotivo APVS");
+  });
+
+  it("sells APVS life insurance below the car insurance", () => {
+    const life = PRODUCTS.find((p) => p.slug === "seguro-de-vida-apvs");
+    expect(life?.title).toBe("Seguro de vida APVS");
+    expect(life?.partner?.name).toBe("APVS");
+    const home = readFileSync("src/routes/index.tsx", "utf8");
+    expect(home).toContain("Seguro de vida");
+    expect(home).toContain('whatsappLink("Olá! Quero uma cotação de seguro de vida APVS.")');
+  });
+
+  it("shows the two APVS arts beside the highlight on the home page", () => {
+    expect(APVS_ARTS).toHaveLength(2);
+    expect(APVS_ARTS.every((art) => art.alt.length > 0)).toBe(true);
+    expect(readFileSync("src/routes/index.tsx", "utf8")).toContain("APVS_ARTS");
   });
 
   it("highlights the APVS logo in the home hero, before the service list", () => {

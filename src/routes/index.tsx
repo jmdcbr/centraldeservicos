@@ -1,11 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, BadgeCheck, Briefcase, Clock, MapPin, ShieldCheck, Snowflake, Gift, TreePine, ThumbsUp } from "lucide-react";
+import { ArrowRight, BadgeCheck, Briefcase, Clock, HeartHandshake, MapPin, ShieldCheck, Snowflake, Gift, TreePine, ThumbsUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { WhatsAppIcon } from "@/components/site/WhatsAppIcon";
 import { CtaBand } from "@/components/site/CtaBand";
 import { PartnerBadge } from "@/components/site/PartnerBadge";
 import { VacancyDialog } from "@/components/site/VacancyDialog";
-import { BUSINESS, CLIENTS, PARTNERS, PRODUCTS, SEGMENTS, SEGMENTS_LABEL, SERVICES, whatsappLink } from "@/lib/site";
+import { APVS_ARTS, BUSINESS, CLIENTS, PARTNERS, PRODUCTS, SEGMENTS, SEGMENTS_LABEL, SERVICES, whatsappLink } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import hero from "@/assets/hero-tecnico.jpg";
 
@@ -72,6 +72,51 @@ function ApvsHighlight({ className }: { className?: string }) {
   );
 }
 
+/** Seguro de vida APVS: oferta e cotação pelo WhatsApp, abaixo do destaque automotivo. */
+function ApvsLifeHighlight({ className }: { className?: string }) {
+  return (
+    <div
+      className={cn(
+        "flex flex-col items-start gap-4 rounded-3xl border-2 border-accent/35 bg-primary-foreground/10 p-5 sm:flex-row sm:items-center sm:gap-5",
+        className,
+      )}
+    >
+      <div className="grid size-14 shrink-0 place-items-center rounded-2xl bg-card text-highlight">
+        <HeartHandshake className="size-8" />
+      </div>
+      <div className="min-w-0 flex-1">
+        <p className="text-xs font-semibold uppercase tracking-widest text-accent">Também oferecemos</p>
+        <p className="mt-1 text-xl font-extrabold leading-tight text-primary-foreground sm:text-2xl">
+          Seguro de vida {PARTNERS.apvs.name}
+        </p>
+      </div>
+      <Button asChild variant="whatsapp" className="shrink-0 rounded-full">
+        <a href={whatsappLink("Olá! Quero uma cotação de seguro de vida APVS.")} target="_blank" rel="noreferrer">
+          <WhatsAppIcon className="size-4" />
+          Pedir cotação
+        </a>
+      </Button>
+    </div>
+  );
+}
+
+/** Artes de divulgação da APVS, ao lado do destaque na página inicial. */
+function ApvsArts({ className }: { className?: string }) {
+  return (
+    <div className={cn("grid grid-cols-2 gap-3", className)}>
+      {APVS_ARTS.map((art) => (
+        <img
+          key={art.src}
+          src={art.src}
+          alt={art.alt}
+          loading="lazy"
+          className="w-full rounded-2xl border border-primary-foreground/20 shadow-card"
+        />
+      ))}
+    </div>
+  );
+}
+
 const WHY = [
   { icon: Clock, title: "Atendimento rápido", text: "Resposta ágil e agendamento no melhor horário para você." },
   { icon: ShieldCheck, title: "Serviço garantido", text: "Trabalho bem feito, com garantia e materiais de qualidade." },
@@ -85,21 +130,22 @@ function Index() {
       {/* Hero */}
       <section className="relative overflow-hidden bg-hero text-primary-foreground">
         <div className="absolute -left-40 top-10 size-[34rem] rounded-full border-[40px] border-highlight/20" />
-        <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 py-14 md:grid-cols-[1.1fr_1fr] md:py-16">
+        <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 py-10 md:grid-cols-[1.1fr_1fr] md:py-12">
           <div className="animate-rise">
             <span className="inline-flex items-center gap-2 rounded-full bg-primary-foreground/10 px-4 py-1.5 text-sm font-semibold">
               <MapPin className="size-4 text-accent" />
               {BUSINESS.region}
             </span>
             <ApvsHighlight className="mt-4 sm:hidden" />
-            <h1 className="text-display mt-6 text-5xl md:text-7xl">
+            <ApvsLifeHighlight className="mt-3 sm:hidden" />
+            <h1 className="text-display mt-4 text-5xl md:text-6xl">
               Sua casa ou empresa <span className="text-highlight">em boas mãos</span>
             </h1>
-            <p className="mt-6 max-w-lg text-lg text-primary-foreground/80">
+            <p className="mt-4 max-w-lg text-lg text-primary-foreground/80">
               Elétrica, hidráulica, ar-condicionado, energia solar, vidraçaria, pintura, reformas e
               pequenos reparos. Um só contato para resolver tudo.
             </p>
-            <div className="mt-6 flex flex-wrap gap-2">
+            <div className="mt-4 flex flex-wrap gap-2">
               {SEGMENTS.map((s) => (
                 <span
                   key={s.title}
@@ -110,7 +156,7 @@ function Index() {
                 </span>
               ))}
             </div>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-5 flex flex-col gap-3 sm:flex-row">
               <Button asChild variant="whatsapp" size="xl">
                 <a href={whatsappLink("Olá! Gostaria de um orçamento.")} target="_blank" rel="noreferrer">
                   <WhatsAppIcon className="size-5" />
@@ -125,17 +171,21 @@ function Index() {
             </div>
 
             {/* Destaque: seguro automotivo APVS, para aparecer já na abertura */}
-            <ApvsHighlight className="mt-6 hidden sm:flex" />
+            <ApvsHighlight className="mt-4 hidden sm:flex" />
+            <ApvsLifeHighlight className="mt-3 hidden sm:flex" />
           </div>
-          <div className="relative animate-rise [animation-delay:150ms]">
-            <div className="absolute -inset-3 rotate-2 rounded-[2rem] bg-accent" />
-            <img
-              src={hero}
-              alt="Técnico da Central de Serviços instalando uma tomada"
-              className="relative aspect-[4/3] w-full rounded-[1.75rem] object-cover shadow-card"
-              width={1536}
-              height={1024}
-            />
+          <div className="animate-rise [animation-delay:150ms]">
+            <div className="relative">
+              <div className="absolute -inset-3 rotate-2 rounded-[2rem] bg-accent" />
+              <img
+                src={hero}
+                alt="Técnico da Central de Serviços instalando uma tomada"
+                className="relative aspect-[4/3] w-full rounded-[1.75rem] object-cover shadow-card"
+                width={1536}
+                height={1024}
+              />
+            </div>
+            <ApvsArts className="mt-6" />
           </div>
         </div>
       </section>

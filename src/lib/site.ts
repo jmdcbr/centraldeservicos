@@ -6,6 +6,7 @@ import {
   Gem,
   Hammer,
   HardHat,
+  HeartHandshake,
   Home,
   Hotel,
   MonitorSmartphone,
@@ -24,6 +25,8 @@ import apvsLogo from "@/assets/parceiro-apvs.png";
 import timClaroLogo from "@/assets/parceiro-tim-claro.jpg";
 import hiperfrioLogo from "@/assets/parceiro-hiperfrio.png";
 import frameDivisionLogo from "@/assets/parceiro-frame-division.png";
+import apvsArteMarcas from "@/assets/apvs-marcas-atendidas.jpg";
+import apvsPremioReclameAqui from "@/assets/apvs-premio-reclame-aqui.jpg";
 
 export const BUSINESS = {
   name: "Central de Serviços",
@@ -122,6 +125,18 @@ export const PARTNERS = {
   apvs: { name: "APVS", offer: "seguros", logo: apvsLogo },
   frameDivision: { name: "Frame Division", offer: "criativos digitais e sites", logo: frameDivisionLogo },
 } satisfies Record<string, Partner>;
+
+/** Artes de divulgação da APVS, mostradas ao lado do destaque na página inicial. */
+export const APVS_ARTS = [
+  {
+    src: apvsArteMarcas,
+    alt: "APVS protege carros de várias marcas: BYD, Geely, GAC, GWM, Renault, Leapmotor, GM, Omoda, Jaecoo, Fiat, JAC Motors e Chery",
+  },
+  {
+    src: apvsPremioReclameAqui,
+    alt: "Prêmio Reclame Aqui 2026: APVS Brasil eleita Melhor Empresa para o Consumidor na categoria Proteção Veicular",
+  },
+];
 
 export type Service = {
   slug: string;
@@ -321,6 +336,14 @@ export const PRODUCTS: Service[] = [
     short: "Proteção veicular APVS para o seu carro, moto ou utilitário.",
     icon: Car,
     items: ["Proteção contra roubo e furto", "Colisão e perda total", "Assistência 24 horas", "Carros, motos e utilitários"],
+    partner: PARTNERS.apvs,
+  },
+  {
+    slug: "seguro-de-vida-apvs",
+    title: "Seguro de vida APVS",
+    short: "Proteção para você e sua família, com a APVS.",
+    icon: HeartHandshake,
+    items: ["Proteção para você e sua família", "Planos individuais e familiares", "Cotação pelo WhatsApp"],
     partner: PARTNERS.apvs,
   },
   {
